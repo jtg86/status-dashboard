@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driftsstatus Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖥️ Driftsstatus Dashboard</h1>
+            <p class="subtitle">Oversikt over driftsmeldinger for alle tjenester</p>
+            <div class="status-summary" id="status-summary">
+                <span class="summary-item operational"><span class="count" id="count-operational">-</span> Operative</span>
+                <span class="summary-item degraded"><span class="count" id="count-degraded">-</span> Delvis problemer</span>
+                <span class="summary-item offline"><span class="count" id="count-offline">-</span> Utilgjengelig</span>
+            </div>
+            <div class="last-updated">
+                Sist oppdatert: <span id="timestamp">Laster...</span>
+                <button id="refresh-btn" class="refresh-btn" title="Oppdater">↻</button>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="search" placeholder="🔍 Søk etter tjeneste... (Ctrl+K)" class="search-input">
+        </div>
+
+        <main class="dashboard" id="dashboard">
+            <!-- Identitet & Pålogging -->
+            <section class="category" data-category="identity">
+                <h2 class="category-title">🔐 Identitet & Pålogging</h2>
+                <div class="services-grid">
+                    <a href="https://www.feide.no/driftsmeldinger" target="_blank" class="service-card" data-service="feide">
+                        <div class="service-icon">🎓</div>
+                        <div class="service-info">
+                            <h3>Feide</h3>
+                            <p class="service-desc">Utdanningssektorens innloggingstjeneste</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.bankid.no/" target="_blank" class="service-card" data-service="bankid">
+                        <div class="service-icon">🏦</div>
+                        <div class="service-info">
+                            <h3>BankID</h3>
+                            <p class="service-desc">Elektronisk identifikasjon</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.digdir.no/" target="_blank" class="service-card" data-service="digdir">
+                        <div class="service-icon">🏛️</div>
+                        <div class="service-info">
+                            <h3>Digdir</h3>
+                            <p class="service-desc">ID-porten, Altinn, eInnsyn</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Utdanning & Læring -->
+            <section class="category" data-category="education">
+                <h2 class="category-title">📚 Utdanning & Læring</h2>
+                <div class="services-grid">
+                    <a href="https://status.itslearning.com/" target="_blank" class="service-card" data-service="itslearning">
+                        <div class="service-icon">📖</div>
+                        <div class="service-info">
+                            <h3>ItsLearning</h3>
+                            <p class="service-desc">Læringsplattform</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://sikt.no/driftsmeldinger" target="_blank" class="service-card" data-service="sikt">
+                        <div class="service-icon">🔬</div>
+                        <div class="service-info">
+                            <h3>Sikt/Bibsys</h3>
+                            <p class="service-desc">Forsknings- og bibliotektjenester</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.lingit.no/nb" target="_blank" class="service-card" data-service="lingit">
+                        <div class="service-icon">✍️</div>
+                        <div class="service-info">
+                            <h3>Lingdys/Lingit</h3>
+                            <p class="service-desc">Lese- og skriveverktøy</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://istno.statushub.io/" target="_blank" class="service-card" data-service="ist">
+                        <div class="service-icon">🎒</div>
+                        <div class="service-info">
+                            <h3>IST Norge</h3>
+                            <p class="service-desc">Vigo og andre skoleadmin-tjenester</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Helse & Omsorg -->
+            <section class="category" data-category="health">
+                <h2 class="category-title">🏥 Helse & Omsorg</h2>
+                <div class="services-grid">
+                    <a href="https://status.nhn.no/" target="_blank" class="service-card" data-service="nhn">
+                        <div class="service-icon">🩺</div>
+                        <div class="service-info">
+                            <h3>NHN</h3>
+                            <p class="service-desc">Norsk helsenett</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.infodoc.no/" target="_blank" class="service-card" data-service="infodoc">
+                        <div class="service-icon">📋</div>
+                        <div class="service-info">
+                            <h3>Infodoc</h3>
+                            <p class="service-desc">Journalsystem for helse</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://tellucare.betteruptime.com/" target="_blank" class="service-card" data-service="tellucare">
+                        <div class="service-icon">🔔</div>
+                        <div class="service-info">
+                            <h3>TelluCare/Pro-Alert</h3>
+                            <p class="service-desc">Trygghetsalarmer</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://www.cgm.com/nor_no/service-og-support/driftsmeldinger.html" target="_blank" class="service-card" data-service="cgm">
+                        <div class="service-icon">💊</div>
+                        <div class="service-info">
+                            <h3>CGM</h3>
+                            <p class="service-desc">Helsesystemer</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://www.opusdental.com/no/driftsmeldinger" target="_blank" class="service-card" data-service="opus">
+                        <div class="service-icon">🦷</div>
+                        <div class="service-info">
+                            <h3>Opus Dental</h3>
+                            <p class="service-desc">Tannlegesystemer</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Administrative systemer -->
+            <section class="category" data-category="admin">
+                <h2 class="category-title">💼 Administrative Systemer</h2>
+                <div class="services-grid">
+                    <a href="https://compilo.no/?driftsmelding=alle" target="_blank" class="service-card" data-service="compilo">
+                        <div class="service-icon">📁</div>
+                        <div class="service-info">
+                            <h3>Compilo</h3>
+                            <p class="service-desc">Sak- og arkivsystem</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.visma.com/" target="_blank" class="service-card" data-service="visma">
+                        <div class="service-icon">📊</div>
+                        <div class="service-info">
+                            <h3>Visma</h3>
+                            <p class="service-desc">Økonomi og HR-systemer</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://statusconnected.geminisuite.com/no" target="_blank" class="service-card" data-service="gemini">
+                        <div class="service-icon">🏢</div>
+                        <div class="service-info">
+                            <h3>Gemini</h3>
+                            <p class="service-desc">Eiendomsforvaltning</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.talentech.info/" target="_blank" class="service-card" data-service="webcruiter">
+                        <div class="service-icon">👥</div>
+                        <div class="service-info">
+                            <h3>Webcruiter</h3>
+                            <p class="service-desc">Rekrutteringssystem</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://stats.pingdom.com/0mhaac98rjik" target="_blank" class="service-card" data-service="vigilo">
+                        <div class="service-icon">👶</div>
+                        <div class="service-info">
+                            <h3>Vigilo</h3>
+                            <p class="service-desc">Barnehage- og SFO-system</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Kart & GIS -->
+            <section class="category" data-category="gis">
+                <h2 class="category-title">🗺️ Kart & GIS</h2>
+                <div class="services-grid">
+                    <a href="https://status.norkart.no/" target="_blank" class="service-card" data-service="norkart">
+                        <div class="service-icon">📍</div>
+                        <div class="service-info">
+                            <h3>NorKart</h3>
+                            <p class="service-desc">Kartløsninger</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.arcgis.com/" target="_blank" class="service-card" data-service="arcgis">
+                        <div class="service-icon">🌍</div>
+                        <div class="service-info">
+                            <h3>ArcGIS</h3>
+                            <p class="service-desc">GIS-plattform</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.geocortex.com/" target="_blank" class="service-card" data-service="geocortex">
+                        <div class="service-icon">🧭</div>
+                        <div class="service-info">
+                            <h3>GeoCortex</h3>
+                            <p class="service-desc">GIS-verktøy</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Kommunikasjon -->
+            <section class="category" data-category="communication">
+                <h2 class="category-title">📞 Kommunikasjon</h2>
+                <div class="services-grid">
+                    <a href="https://zisson-kva.statuspage.io/" target="_blank" class="service-card" data-service="zisson">
+                        <div class="service-icon">☎️</div>
+                        <div class="service-info">
+                            <h3>Zisson</h3>
+                            <p class="service-desc">Kundesenter-løsning</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Skyplattformer & Infrastruktur -->
+            <section class="category" data-category="cloud">
+                <h2 class="category-title">☁️ Skyplattformer & Infrastruktur</h2>
+                <div class="services-grid">
+                    <a href="https://status.cloud.microsoft/" target="_blank" class="service-card" data-service="microsoft">
+                        <div class="service-icon">Ⓜ️</div>
+                        <div class="service-info">
+                            <h3>Microsoft Cloud</h3>
+                            <p class="service-desc">Azure, Microsoft 365, Teams</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://www.cloudflarestatus.com/" target="_blank" class="service-card" data-service="cloudflare">
+                        <div class="service-icon">🔥</div>
+                        <div class="service-info">
+                            <h3>Cloudflare</h3>
+                            <p class="service-desc">CDN og sikkerhet</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                    <a href="https://status.elements.cloud/#day" target="_blank" class="service-card" data-service="elements">
+                        <div class="service-icon">⚡</div>
+                        <div class="service-info">
+                            <h3>Elements Cloud</h3>
+                            <p class="service-desc">Skyplattform</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Strøm & Infrastruktur -->
+            <section class="category" data-category="power">
+                <h2 class="category-title">⚡ Strøm & Infrastruktur</h2>
+                <div class="services-grid">
+                    <a href="https://www.glitrenett.no/kunde/alt-om-strombrudd" target="_blank" class="service-card" data-service="glitre">
+                        <div class="service-icon">💡</div>
+                        <div class="service-info">
+                            <h3>Glitre Nett</h3>
+                            <p class="service-desc">Strømbrudd og varsler</p>
+                            <p class="service-status">Sjekker status...</p>
+                        </div>
+                        <div class="status-indicator loading" title="Sjekker..."></div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Klikk på en tjeneste for å se detaljert driftsstatus</p>
+            <p class="footer-note">Status oppdateres automatisk hvert 5. minutt</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

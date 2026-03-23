@@ -1,0 +1,16 @@
+{
+  "name": "driftsstatus-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard for driftsmeldinger med live statussjekk",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "cheerio": "^1.0.0-rc.12",
+    "node-cache": "^5.1.2"
+  }
+}
